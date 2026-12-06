@@ -1,6 +1,6 @@
 # Favicon 清理器
 
-Windows x64 便携工具，按网页网址关键字或域名清理 Chromium 浏览器缓存的网站图标。1.0.0 版的发布文件为 `dist\1.0.0\FaviconCleaner.exe`，双击即可运行，无需安装或另行安装 .NET。
+Windows x64 便携工具，按网页网址关键字或域名清理 Chromium 浏览器缓存的网站图标。`FaviconCleaner.exe` 可直接运行，无需安装或另行安装 .NET。[GitHub Releases](https://github.com/qiuxtao/Favicon-Cleaner/releases)
 
 ## 使用
 
@@ -18,19 +18,8 @@ Windows x64 便携工具，按网页网址关键字或域名清理 Chromium 浏�
 
 ## 从源码打包
 
-使用 Windows 上的 .NET 8 SDK，在仓库根目录运行以下命令。
+在 Windows 上使用 .NET 8 SDK 构建，产物为 `dist\FaviconCleaner.exe`。
 
 ```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=embedded -o dist/1.0.0
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=embedded -o dist
 ```
-
-## 自动发布
-
-先将源码和工作流推送到 GitHub。在包含工作流的提交上创建并推送版本标签，标签应与 `FaviconCleaner.csproj` 中的版本一致。
-
-```powershell
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-GitHub Actions 会构建 Windows x64 单文件版，上传 `FaviconCleaner.exe` 后自动发布到 [GitHub Releases](https://github.com/qiuxtao/Favicon-Cleaner/releases)。
